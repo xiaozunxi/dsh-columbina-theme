@@ -1,0 +1,4 @@
+# Columbina theme: the client half applies the palette and wallpaper.
+- insert:
+    - id: columbina-theme
+      name: '@xiaozunxi/dsh-columbina-theme'

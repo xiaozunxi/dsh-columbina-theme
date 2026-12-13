@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哥伦比娅 · 月下白鸽 — 主题预览</title>
+<link rel="stylesheet" href="./preview.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body data-mode="light" data-view="app">
+<div class="frame">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <div class="brand-name">DeepSeek Harness</div>
+        <div class="brand-sub">Columbina theme</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active"><span class="nav-glyph">✦</span>新会话</button>
+      <button class="nav-item"><span class="nav-glyph">▤</span>插件</button>
+      <button class="nav-item"><span class="nav-glyph">◷</span>定时任务</button>
+      <button class="nav-item"><span class="nav-glyph">⚙</span>设置</button>
+    </nav>
+    <div class="section-label">最近</div>
+    <div class="recent">
+      <div class="recent-item active">哥伦比娅主题制作</div>
+      <div class="recent-item">插件市场的配色调研</div>
+      <div class="recent-item">月白与夜蓝的对比度</div>
+      <div class="recent-item">壁纸裁切笔记</div>
+      <div class="recent-item">DSH 主题令牌速查</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="account">
+        <div class="avatar-dot">D</div>
+        <div>
+          <div class="account-name">DeepSeek 账号</div>
+          <div class="account-plan">deepseek-flash · 已登录</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">会话 <span>/</span> <b>哥伦比娅主题制作</b></div>
+      <div class="top-actions">
+        <button class="ghost-btn">分享</button>
+        <button class="ghost-btn">更多</button>
+      </div>
+    </header>
+    <section class="chat">
+      <div class="welcome" id="welcome" hidden>
+        <div class="welcome-kicker">DEEPSEEK HARNESS · COLUMBINA THEME</div>
+        <h1>月下白鸽，<em>何以为家</em></h1>
+        <p>新会话页不压暗壁纸，图片按原样铺满；进入对话后自动加一层柔光，保证正文可读。</p>
+        <div class="welcome-cards">
+          <button>用哥伦比娅的图做一套主题</button>
+          <button>分析这张壁纸的主色</button>
+          <button>整理今天的任务</button>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="msg user"><div class="bubble">用原神哥伦比娅的图片，给我做一套插件市场能用的主题，要浅色和深色都能看。</div></div>
+        <div class="msg assistant">
+          <div class="assistant-mark">C</div>
+          <div class="assistant-body">
+            <h2>月下白鸽，<em>何以为家</em></h2>
+            <p>主题已经装好。它把整套界面换成 <b>月白</b> 与 <b>夜蓝</b> 两套配色，跟随「设置 → 外观」的浅色 / 深色切换；壁纸、插件市场面板和弹窗都做了可读性处理。</p>
+            <div class="code"><span class="k">plugins</span>/@local/dsh-columbina-theme
+  ├─ <span class="s">lib/assets</span>/wallpaper-light.webp
+  ├─ <span class="s">lib/assets</span>/wallpaper-dark.webp
+  └─ <span class="s">client.js</span>  → 64 个设计令牌 · 双模式</div>
+            <div class="tags">
+              <span class="tag gold">月白 / 夜蓝</span>
+              <span class="tag">插件市场适配</span>
+              <span class="tag">WCAG AA</span>
+              <span class="tag">可随时关闭</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="composer">
+      <div class="composer-inner">
+        <div class="composer-box">
+          <div class="composer-placeholder">给 DeepSeek 发送消息…</div>
+          <div class="composer-tools">
+            <span class="chip">deepseek-flash</span>
+            <span class="chip">自动</span>
+            <span class="spacer"></span>
+            <span>Enter 发送</span>
+            <button class="send-btn">发送</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="market-overlay">
+  <div class="market" data-dsh-market-root>
+    <header class="market-head">
+      <div class="market-tabs">
+        <button class="mtab">已安装</button>
+        <button class="mtab active" id="tab-discover">发现</button>
+        <button class="mtab" id="tab-themes">主题</button>
+      </div>
+      <div class="market-tools">
+        <div class="search">⌕ 搜索插件、作者或关键词…</div>
+        <button class="ghost-btn">排序</button>
+        <button class="ghost-btn">↻</button>
+      </div>
+      <div class="pills">
+        <span class="pill active">全部</span>
+        <span class="pill">主题与外观</span>
+        <span class="pill">UI 增强</span>
+        <span class="pill">会话与消息</span>
+        <span class="pill">工具与能力</span>
+        <span class="pill">模型与提供方</span>
+      </div>
+    </header>
+    <div class="market-body">
+      <ul class="cards" id="discover-list">
+        <li class="card">
+          <div class="plugin-icon">☾</div>
+          <div class="plugin-main">
+            <div class="plugin-title">哥伦比娅 · 月下白鸽 <span class="tag-label">主题</span></div>
+            <div class="plugin-desc">原神哥伦比娅非官方同人主题：月白 / 夜蓝双模式，全界面壁纸与配色，并适配插件市场面板。</div>
+            <div class="plugin-meta"><span>local</span><span>v0.1.0</span><span>10 分钟前</span></div>
+          </div>
+          <button class="install-btn ghost">已安装</button>
+        </li>
+        <li class="card">
+          <div class="plugin-icon">◐</div>
+          <div class="plugin-main">
+            <div class="plugin-title">Catppuccin for DSH</div>
+            <div class="plugin-desc">四套 Catppuccin 配色与可调毛玻璃：顶栏、侧边栏、输入框与轨迹视图统一磨砂。</div>
+            <div class="plugin-meta"><span>NoNameLeGo</span><span>v1.4.2</span><span>3 天前</span></div>
+          </div>
+          <button class="install-btn">安装</button>
+        </li>
+        <li class="card">
+          <div class="plugin-icon">❖</div>
+          <div class="plugin-main">
+            <div class="plugin-title">Deep Whale · Maid Atelier</div>
+            <div class="plugin-desc">鲸鱼娘女仆工坊皮肤，含立绘、壁纸与输入框装饰，支持浅色 / 深色。</div>
+            <div class="plugin-meta"><span>Small-tailqwq</span><span>v2.1.0</span><span>1 周前</span></div>
+          </div>
+          <button class="install-btn">安装</button>
+        </li>
+        <li class="card">
+          <div class="plugin-icon">✧</div>
+          <div class="plugin-main">
+            <div class="plugin-title">Bloom Morandi</div>
+            <div class="plugin-desc">十五种莫兰迪变体，基于 OKLCH 构建，浅色与深色保持一致的感知对比度。</div>
+            <div class="plugin-meta"><span>webkubor</span><span>v1.0.7</span><span>2 周前</span></div>
+          </div>
+          <button class="install-btn">安装</button>
+        </li>
+        <li class="card">
+          <div class="plugin-icon">◇</div>
+          <div class="plugin-main">
+            <div class="plugin-title">Wallpaper Engine Bridge</div>
+            <div class="plugin-desc">把本地 Wallpaper Engine 视频 / 场景壁纸放到对话后面，支持筛选与自定义上传。</div>
+            <div class="plugin-meta"><span>elysia395</span><span>v0.9.3</span><span>1 个月前</span></div>
+          </div>
+          <button class="install-btn">安装</button>
+        </li>
+      </ul>
+      <div class="themes" id="theme-grid" hidden>
+        <div class="theme-card">
+          <div class="theme-cover"><img src="../lib/assets/cover.webp" alt="哥伦比娅 · 月下白鸽"></div>
+          <div class="theme-info">
+            <div class="theme-name">哥伦比娅 · 月下白鸽 <span class="in-use">使用中</span></div>
+            <div class="theme-sub">local · 月白 / 夜蓝双模式</div>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-cover ph4"></div>
+          <div class="theme-info">
+            <div class="theme-name">Deep Whale · Maid Atelier</div>
+            <div class="theme-sub">Small-tailqwq · 鲸鱼娘女仆工坊</div>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-cover ph2"></div>
+          <div class="theme-info">
+            <div class="theme-name">Bloom Morandi</div>
+            <div class="theme-sub">webkubor · 十五种莫兰迪变体</div>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-cover ph1"></div>
+          <div class="theme-info">
+            <div class="theme-name">Catppuccin for DSH</div>
+            <div class="theme-sub">NoNameLeGo · Latte / Mocha</div>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-cover ph3"></div>
+          <div class="theme-info">
+            <div class="theme-name">Zero Hour</div>
+            <div class="theme-sub">dsh-market · 冷色夜景</div>
+          </div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-cover ph5"></div>
+          <div class="theme-info">
+            <div class="theme-name">Sage Terminal</div>
+            <div class="theme-sub">community · 低饱和终端风</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="demo-controls">
+  <button data-mode-btn="light" class="on">月白</button>
+  <button data-mode-btn="dark">夜蓝</button>
+  <span style="opacity:.5;margin:0 2px">|</span>
+  <button data-view-btn="app" class="on">界面</button>
+  <button data-view-btn="market">发现</button>
+  <button data-view-btn="themes">主题</button>
+  <button data-view-btn="empty">新会话</button>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') === 'dark' ? 'dark' : 'light';
+const view = ['app', 'market', 'themes', 'empty'].includes(q.get('view')) ? q.get('view') : 'app';
+document.body.dataset.mode = mode;
+document.body.dataset.view = view;
+if (q.get('clean') === '1') document.body.classList.add('clean');
+const sync = () => {
+  for (const b of document.querySelectorAll('[data-mode-btn]')) b.classList.toggle('on', b.dataset.modeBtn === document.body.dataset.mode);
+  for (const b of document.querySelectorAll('[data-view-btn]')) b.classList.toggle('on', b.dataset.viewBtn === document.body.dataset.view);
+  const themes = document.getElementById('theme-grid');
+  const list = document.getElementById('discover-list');
+  const isThemes = document.body.dataset.view === 'themes';
+  const isEmpty = document.body.dataset.view === 'empty';
+  const welcome = document.getElementById('welcome');
+  const thread = document.querySelector('.thread');
+  themes.hidden = !isThemes;
+  list.hidden = isThemes;
+  welcome.hidden = !isEmpty;
+  thread.hidden = isEmpty;
+  if (isEmpty) document.body.dataset.columbinaEmpty = 'on';
+  else delete document.body.dataset.columbinaEmpty;
+  document.getElementById('tab-themes').classList.toggle('active', isThemes);
+  document.getElementById('tab-discover').classList.toggle('active', !isThemes);
+};
+document.querySelectorAll('[data-mode-btn]').forEach(b => b.addEventListener('click', () => { document.body.dataset.mode = b.dataset.modeBtn; sync(); }));
+document.querySelectorAll('[data-view-btn]').forEach(b => b.addEventListener('click', () => { document.body.dataset.view = b.dataset.viewBtn; sync(); }));
+document.getElementById('tab-themes').addEventListener('click', () => { document.body.dataset.view = 'themes'; sync(); });
+document.getElementById('tab-discover').addEventListener('click', () => { document.body.dataset.view = 'market'; sync(); });
+sync();
+</script>
+</body>
+</html>

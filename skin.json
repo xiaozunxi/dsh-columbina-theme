@@ -1,0 +1,18 @@
+{
+  "id": "columbina",
+  "name": "Columbina - Dove Beneath the Moon",
+  "title": {
+    "zh": "哥伦比娅 · 月下白鸽",
+    "en": "Columbina - Dove Beneath the Moon"
+  },
+  "version": "0.2.0",
+  "author": "xiaozunxi",
+  "description": "Unofficial Genshin Impact Columbina fan theme with Moonlight and Nightfall palettes, local wallpapers and plugin-market tuning.",
+  "package": "@xiaozunxi/dsh-columbina-theme",
+  "repository": "https://github.com/xiaozunxi/dsh-columbina-theme",
+  "preview": "./lib/assets/cover.webp",
+  "modes": [
+    "light",
+    "dark"
+  ]
+}
