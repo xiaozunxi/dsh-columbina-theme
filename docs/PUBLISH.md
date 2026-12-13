@@ -1,90 +1,54 @@
-# 上架公共插件市场（可选）
+# 上架公共插件市场
 
-当前包可以直接本地安装。要让 `dshmarket` 的「主题」Tab 识别并展示它，需要把包发布到一个
-公共 Git 仓库，并让注册表（awesome-dsh-plugin）收录、分类为 `theme`。
+本主题已经作为公共仓库发布，并在 awesome-dsh-plugin 注册表里提交了条目。
 
-## 1. 先处理版权
+- 仓库：https://github.com/xiaozunxi/dsh-columbina-theme
+- 注册表 PR：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22670
+- 条目文件：`data/plugins/xiaozunxi__dsh-columbina-theme.yml`，分类 `theme`
 
-公共发布物不应包含米哈游官方图。请把 `lib/assets/*.webp` 换成你有权使用的同人图（取得作者授权），
-并在 README / ART 中保留署名。否则建议只保留本地自用版本。
+## 安装方式
 
-## 2. 仓库结构
+市场识别后：**插件 → 插件市场 → 主题** 里直接安装。
 
-```
-dsh-columbina-theme/
-  package.json        # 名称改成你的 npm scope，例如 @yourname/dsh-columbina-theme
-  skin.json           # id / name / preview，保持存在
-  cordis.patch.yml
-  index.js
-  client.js
-  lib/assets/*.webp
-  docs/...
-  README.md README.zh.md
+未合并前，也可以用市场或命令行按仓库安装：
+
+```sh
+dsh plugin add github:xiaozunxi/dsh-columbina-theme
 ```
 
-`package.json` 需要保留：
+裸 `github:` 规格通过 `git` 解析，需要本机有 Git；市场会把它钉到具体 commit 并用 tarball 安装，不需要 Git。
 
-```json
-{
-  "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-theme"] }
-  },
-  "exports": { "./assets/*": "./lib/assets/*" }
-}
+## 注册表条目的真实结构
+
+注册表一个插件一个 YAML 文件（`data/plugins/<owner>__<repo>.yml`），只接受这些字段：
+
+```yaml
+url: https://github.com/xiaozunxi/dsh-columbina-theme
+name: xiaozunxi/dsh-columbina-theme          # 链接文字，写成 owner/repo
+category: theme
+description:
+  en: "英文一句，单行，句号结尾。"
+  zh: "中文一句，单行。"
+icon: https://raw.githubusercontent.com/xiaozunxi/dsh-columbina-theme/HEAD/docs/icon.png
 ```
 
-主题一旦被市场识别，启用/停用走的是 bundle 的 loader 行，互斥由市场自己维护；不要自己写
-持久化开关，否则会和市场的主题切换打架。
+- 只有 `description.en` 必填；描述里有 `": "` 必须加引号，否则 YAML 会当嵌套键。
+- `icon` 只能是 GitHub 图床上的 png / jpg / jpeg / webp，不接受 SVG。
+- 没有 `screenshots`、`page`、`install` 这些字段——截图是注册表站点自己探测的。
+- 仓库 `package.json` 必须声明 `dsh.bundle`（只有 `dsh.client` 会被拒），旁边放 `cordis.patch.yml`。
 
-## 3. 截图与图标
+## 提交与检查
 
-注册表只接受这些图床的截图（最多 6 张，栅格图、不能是 SVG）：
+1. 在 awesome-dsh-plugin 仓库加一个条目文件，对着 `contributing.md` 自查。
+2. PR 的 `check` 会验证：条目字段、仓库存在且未归档、`package.json` 有 `dsh.bundle`、仓库至少创建满 1 天。
+3. 合并后注册表索引刷新，市场的 **主题** Tab 才看得到。
 
-- `raw.githubusercontent.com`
-- `user-images.githubusercontent.com`
-- `camo.githubusercontent.com`
-- `github.com`
+## 版本与更新
 
-把 `docs/preview-light.png`、`preview-dark.png`、`preview-market.png`、`preview-themes.png`
-提交进仓库，条目里填 raw 直链。图标用 PNG（`icon` 字段），不要用 SVG。
+市场按仓库最新 commit 更新；改完代码把 `package.json` / `skin.json` 的 `version` 一起 bump，
+再把壁纸 URL 上的 `?v=` 加一，避免客户端拿到 immutable 缓存的旧图。
 
-## 4. 注册表条目草稿
+## 版权
 
-```json
-{
-  "name": "@yourname/dsh-columbina-theme",
-  "owner": "your-github-name",
-  "url": "https://github.com/your-github-name/dsh-columbina-theme",
-  "page": "https://github.com/your-github-name/dsh-columbina-theme",
-  "category": "theme",
-  "description": {
-    "en": "Unofficial Genshin Impact Columbina fan theme with Moonlight and Nightfall palettes, local wallpapers and plugin-market tuning.",
-    "zh": "原神哥伦比娅非官方同人主题：月白 / 夜蓝双模式、本地壁纸与插件市场适配。"
-  },
-  "install": "dsh plugin --profile web add github:your-github-name/dsh-columbina-theme",
-  "screenshots": [
-    "https://raw.githubusercontent.com/your-github-name/dsh-columbina-theme/HEAD/docs/preview-light.png"
-  ],
-  "icon": "https://raw.githubusercontent.com/your-github-name/dsh-columbina-theme/HEAD/docs/icon.png"
-}
-```
-
-## 5. 提交
-
-1. 在 `awesome-dsh-plugin` 仓库按 `contributing.md` 提交条目（或在其站点提交表单）。
-2. 等待索引刷新，在 DSH 的「插件市场 → 主题」里确认出现、可安装、可切换。
-3. 若走 npm，同步发布 `@yourname/dsh-columbina-theme@0.1.0`，条目里的 `install` 改成 npm 包名。
-
-## 6. 市场面板的令牌约定（已经满足）
-
-市场面板只用 `--dsw-alias-*` 令牌取色，类名是构建哈希。壁纸主题需要额外提供：
-
-```css
-[data-dsh-market-root] {
-  --dshm-sticky-bg: /* 列表吸顶行底色 */;
-  --dshm-stuck-bg:  /* 吸顶后的底色 */;
-}
-```
-
-本包在 `client.js` 里已按浅 / 深两套写入，并给面板一个不透明底色，避免对话文字透出。
+官方素材版权归 HoYoverse / miHoYo，本仓库仅是非商业同人作品，见 [NOTICE.md](../NOTICE.md)。
+商业化或再分发前请替换为有授权的同人图。
