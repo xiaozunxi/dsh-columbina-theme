@@ -1,7 +1,7 @@
 
 """Emit preview/preview.css from the palette in client.js (single source of truth)."""
 import os, re
-ROOT = r"C:\Users\lenovo\Documents\deepseek-harness\default-workspace\plugins\columbina-theme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, "client.js"), encoding="utf-8").read()
 pairs = re.findall(r"'(--dsw-[a-z0-9-]+)': \['([^']+)', '([^']+)'\]", src)
 assert len(pairs) > 40, len(pairs)

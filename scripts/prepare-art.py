@@ -3,7 +3,7 @@ import os
 import urllib.request
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-ROOT = r"C:\Users\lenovo\Documents\deepseek-harness\default-workspace\plugins\columbina-theme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC  = os.path.join(ROOT, "art-src")
 OUT  = os.path.join(ROOT, "lib", "assets")
 SOURCES = {

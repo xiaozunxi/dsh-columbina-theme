@@ -1,7 +1,7 @@
 
 import os, glob
 from PIL import Image, ImageEnhance, ImageFilter
-ROOT = r"C:\Users\lenovo\Documents\deepseek-harness\default-workspace\plugins\columbina-theme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "art-src"); OUT = os.path.join(ROOT, "lib", "assets")
 W, H = 1600, 900
 def vgrad(w,h,stops):

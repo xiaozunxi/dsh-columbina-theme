@@ -3,7 +3,7 @@
 import os, re, sys, statistics
 from PIL import Image
 
-ROOT = r"C:\Users\lenovo\Documents\deepseek-harness\default-workspace\plugins\columbina-theme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIENT = os.path.join(ROOT, "client.js")
 ASSETS = os.path.join(ROOT, "lib", "assets")
 SRC_TEXT = open(CLIENT, encoding="utf-8").read()
