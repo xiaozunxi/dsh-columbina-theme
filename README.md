@@ -32,6 +32,9 @@ pins this repository to an exact commit.
 dsh plugin add github:xiaozunxi/dsh-columbina-theme
 ```
 
+The bare specifier resolves through `git`, so have Git on your PATH. The plugin market
+installs a commit-pinned tarball instead and does not need it.
+
 **For development**, link a checkout instead of installing a copy: open **Plugins → Add
 plugin** and enter `link:<path-to-your-checkout>`, or run `scripts/install-local.ps1` on
 Windows (it backs up the desktop profile and runs `pnpm install`).
